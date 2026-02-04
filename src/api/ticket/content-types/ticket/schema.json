@@ -1,0 +1,47 @@
+{
+    "kind": "collectionType",
+    "collectionName": "tickets",
+    "info": {
+        "singularName": "ticket",
+        "pluralName": "tickets",
+        "displayName": "Ticket",
+        "description": "Support ticket system"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "minLength": 3,
+            "maxLength": 200
+        },
+        "description": {
+            "type": "text",
+            "required": true,
+            "minLength": 10
+        },
+        "priority": {
+            "type": "enumeration",
+            "enum": [
+                "Low",
+                "Medium",
+                "High"
+            ],
+            "default": "Medium",
+            "required": true
+        },
+        "status": {
+            "type": "enumeration",
+            "enum": [
+                "Open",
+                "In Progress",
+                "Resolved"
+            ],
+            "default": "Open",
+            "required": true
+        }
+    }
+}
