@@ -21,22 +21,33 @@ export default {
       .findOne({ where: { type: 'public' } });
 
     if (publicRole) {
-      await strapi.query('plugin::users-permissions.permission').createMany({
-        data: [
-          {
-            action: 'api::ticket.ticket.find',
-            role: publicRole.id,
-          },
-          {
-            action: 'api::ticket.ticket.findOne',
-            role: publicRole.id,
-          },
-          {
-            action: 'api::ticket.ticket.create',
-            role: publicRole.id,
-          },
-        ],
-      });
+      console.log('Bootstrap: Found public role', publicRole.id);
+      const permissions = [
+        'api::ticket.ticket.find',
+        'api::ticket.ticket.findOne',
+        'api::ticket.ticket.create',
+        'api::ticket.ticket.update',
+      ];
+
+      for (const action of permissions) {
+        const existing = await strapi
+          .query('plugin::users-permissions.permission')
+          .findOne({ where: { action, role: publicRole.id } });
+
+        if (!existing) {
+          console.log(`Bootstrap: Adding permission ${action}`);
+          await strapi.query('plugin::users-permissions.permission').create({
+            data: {
+              action,
+              role: publicRole.id,
+            },
+          });
+        } else {
+          console.log(`Bootstrap: Permission ${action} already exists`);
+        }
+      }
+    } else {
+      console.log('Bootstrap: Public role not found');
     }
   },
 };
